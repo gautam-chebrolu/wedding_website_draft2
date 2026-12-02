@@ -29,7 +29,7 @@
   var LIVE_SCHEDULE = {
     atl: {
       "key": "atl",
-      "name": "Balaji Kalyanam",
+      "name": "Sri Balaji Kalyanam",
       "date": "Saturday, December 5, 2026",
       "venue": "Hindu Temple of Atlanta",
       "address": "5851 GA-85, Riverdale, GA 30274",
@@ -37,7 +37,7 @@
       "blocks": [
         {
           "id": "atl",
-          "label": "Balaji Kalyanam",
+          "label": "Sri Balaji Kalyanam",
           "items": [
             {
               "id": "breakfast",

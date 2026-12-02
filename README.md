@@ -62,7 +62,7 @@ No install or build is needed to serve the checked-in site. Layout and behavior
 live in `pages/games.html`, `assets/css/games.css`, and `assets/js/games.js`.
 Preview locally with `node scripts/dev-server.js` and open `/games`.
 
-## Balaji Kalyanam live page (`/atl.html` or `/atl`)
+## Sri Balaji Kalyanam live page (`/atl.html` or `/atl`)
 
 The December 5 Atlanta page uses the shared live timeline, with times in Eastern
 Time. Edit `LIVE_SCHEDULE.atl` in `media/live_schedule_data.js` for ceremony times.

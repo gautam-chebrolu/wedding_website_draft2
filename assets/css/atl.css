@@ -2,6 +2,7 @@
 .atl-page .page-hero h1 { font-size: clamp(36px, 8vw, 68px); }
 .atl-page #venue { scroll-margin-top: 100px; }
 .atl-page #schedule { margin-top: 36px; }
+.atl-ceremony-note { max-width: 620px; margin: 0 auto 28px; text-align: center; color: var(--cream); font: italic 20px/1.5 var(--serif); }
 .atl-page #item-lunch { scroll-margin-top: 100px; }
 .atl-page .tl-body > [data-menu] { min-width: 0; }
 .atl-menu { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px; }

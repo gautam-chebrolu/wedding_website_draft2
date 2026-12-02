@@ -1416,9 +1416,9 @@ a.live-info-card:hover { background: var(--glass-2); border-color: rgba(201, 169
 /* Compact live timelines */
 .tl-card-time { display: none; }
 
-:is(.sangeet-page, .wedding-page) .live-content { max-width: 1040px; }
+:is(.sangeet-page, .wedding-page, .atl-page) .live-content { max-width: 1040px; }
 
-:is(.sangeet-page, .wedding-page) .live-info--simple {
+:is(.sangeet-page, .wedding-page, .atl-page) .live-info--simple {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1426,7 +1426,7 @@ a.live-info-card:hover { background: var(--glass-2); border-color: rgba(201, 169
   margin: 6px 0 22px;
 }
 
-:is(.sangeet-page, .wedding-page) .live-info-row {
+:is(.sangeet-page, .wedding-page, .atl-page) .live-info-row {
   display: grid;
   grid-template-columns: 20px 1fr;
   align-items: start;
@@ -1437,7 +1437,7 @@ a.live-info-card:hover { background: var(--glass-2); border-color: rgba(201, 169
   text-decoration: none;
 }
 
-:is(.sangeet-page, .wedding-page) .live-info-row > svg {
+:is(.sangeet-page, .wedding-page, .atl-page) .live-info-row > svg {
   width: 19px;
   height: 19px;
   margin-top: 2px;
@@ -1448,18 +1448,18 @@ a.live-info-card:hover { background: var(--glass-2); border-color: rgba(201, 169
   stroke-linejoin: round;
 }
 
-:is(.sangeet-page, .wedding-page) .live-info-row > span { display: none; }
-:is(.sangeet-page, .wedding-page) .live-info-row > b,
-:is(.sangeet-page, .wedding-page) .live-info-row > small,
-:is(.sangeet-page, .wedding-page) .live-info-row > .live-map-label { grid-column: 2; }
+:is(.sangeet-page, .wedding-page, .atl-page) .live-info-row > span { display: none; }
+:is(.sangeet-page, .wedding-page, .atl-page) .live-info-row > b,
+:is(.sangeet-page, .wedding-page, .atl-page) .live-info-row > small,
+:is(.sangeet-page, .wedding-page, .atl-page) .live-info-row > .live-map-label { grid-column: 2; }
 
-:is(.sangeet-page, .wedding-page) .live-info-row > b {
+:is(.sangeet-page, .wedding-page, .atl-page) .live-info-row > b {
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 500;
 }
 
-:is(.sangeet-page, .wedding-page) .live-info-row > small {
+:is(.sangeet-page, .wedding-page, .atl-page) .live-info-row > small {
   margin-top: -6px;
   font-family: var(--sans);
   font-size: 11px;
@@ -1467,7 +1467,7 @@ a.live-info-card:hover { background: var(--glass-2); border-color: rgba(201, 169
   color: var(--cream-60);
 }
 
-:is(.sangeet-page, .wedding-page) .live-map-label {
+:is(.sangeet-page, .wedding-page, .atl-page) .live-map-label {
   margin-top: -7px;
   font-family: var(--sans);
   font-size: 10px;
@@ -1475,14 +1475,14 @@ a.live-info-card:hover { background: var(--glass-2); border-color: rgba(201, 169
   color: var(--gold-hi);
 }
 
-:is(.sangeet-page, .wedding-page) a.live-info-row:hover b,
-:is(.sangeet-page, .wedding-page) a.live-info-row:hover small { color: var(--gold-hi); }
+:is(.sangeet-page, .wedding-page, .atl-page) a.live-info-row:hover b,
+:is(.sangeet-page, .wedding-page, .atl-page) a.live-info-row:hover small { color: var(--gold-hi); }
 
-:is(.sangeet-page, .wedding-page) .tl-list {
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-list {
   display: block;
 }
 
-:is(.sangeet-page, .wedding-page) .tl-item {
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-item {
   display: grid;
   grid-template-columns: 92px 28px minmax(0, 1fr);
   min-width: 0;
@@ -1491,10 +1491,10 @@ a.live-info-card:hover { background: var(--glass-2); border-color: rgba(201, 169
   transform-origin: center;
 }
 
-:is(.sangeet-page, .wedding-page) .tl-time { display: flex; }
-:is(.sangeet-page, .wedding-page) .tl-rail { display: flex; }
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-time { display: flex; }
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-rail { display: flex; }
 
-:is(.sangeet-page, .wedding-page) .tl-card {
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-card {
   height: auto;
   min-height: 0;
   margin: 7px 0;
@@ -1502,49 +1502,49 @@ a.live-info-card:hover { background: var(--glass-2); border-color: rgba(201, 169
   cursor: pointer;
 }
 
-:is(.sangeet-page, .wedding-page) .tl-item:not(.is-open):not(.is-live) .tl-card {
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-item:not(.is-open):not(.is-live) .tl-card {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
 }
 
-:is(.sangeet-page, .wedding-page) .tl-item:not(.is-open):not(.is-live):hover .tl-card {
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-item:not(.is-open):not(.is-live):hover .tl-card {
   background: var(--glass);
   border-color: var(--line);
 }
 
-:is(.sangeet-page, .wedding-page) .tl-card-time { display: none; }
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-card-time { display: none; }
 
-:is(.sangeet-page, .wedding-page) .tl-title { font-size: 20px; }
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-title { font-size: 20px; }
 
-:is(.sangeet-page, .wedding-page) .tl-item:not(.is-open) .tl-body {
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-item:not(.is-open) .tl-body {
   display: none;
   opacity: 0;
 }
 
-:is(.sangeet-page, .wedding-page) .tl-item:not(.is-open) .tl-progress { opacity: 0; }
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-item:not(.is-open) .tl-progress { opacity: 0; }
 
-:is(.sangeet-page, .wedding-page) .tl-item.is-open {
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-open {
   opacity: 1;
   transform: none;
 }
 
-:is(.sangeet-page, .wedding-page) .tl-item.is-open .tl-card {
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-open .tl-card {
   min-height: 0;
   padding: 24px;
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
   border-color: rgba(201, 169, 110, 0.35);
 }
 
-:is(.sangeet-page, .wedding-page) .tl-item.is-open .tl-title { font-size: 28px; }
-:is(.sangeet-page, .wedding-page) .tl-item.is-live.is-open .tl-card {
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-open .tl-title { font-size: 28px; }
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-live.is-open .tl-card {
   background: linear-gradient(150deg, rgba(255, 111, 97, 0.14), rgba(255, 255, 255, 0.035));
   border-color: rgba(255, 140, 120, 0.55);
   box-shadow: 0 20px 60px -20px rgba(255, 111, 97, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-:is(.sangeet-page, .wedding-page) .tl-item.is-live.is-open .tl-progress { opacity: 1; }
-:is(.sangeet-page, .wedding-page) .tl-item:hover { opacity: 0.9; transform: translateY(-2px); }
-:is(.sangeet-page, .wedding-page) .tl-item.is-open:hover { opacity: 1; transform: none; }
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-live.is-open .tl-progress { opacity: 1; }
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-item:hover { opacity: 0.9; transform: translateY(-2px); }
+:is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-open:hover { opacity: 1; transform: none; }
 
 .wedding-page .tl-block-title {
   position: static;
@@ -1579,49 +1579,49 @@ a.live-info-card:hover { background: var(--glass-2); border-color: rgba(201, 169
 .sangeet-page .poster .poster-title.poster-title--xlong { font-size: clamp(14px, 2.8vw, 19px); line-height: 1.15; }
 
 @media (max-width: 600px) {
-  :is(.sangeet-page, .wedding-page) #live-timeline { padding-inline: 5px; }
-  :is(.sangeet-page, .wedding-page) .live-info--simple {
+  :is(.sangeet-page, .wedding-page, .atl-page) #live-timeline { padding-inline: 5px; }
+  :is(.sangeet-page, .wedding-page, .atl-page) .live-info--simple {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: center;
     gap: 14px;
   }
-  :is(.sangeet-page, .wedding-page) .live-info-row { margin-inline: auto; }
-  :is(.sangeet-page, .wedding-page) .tl-item { grid-template-columns: 64px 22px minmax(0, 1fr); }
-  :is(.sangeet-page, .wedding-page) .tl-card,
-  :is(.sangeet-page, .wedding-page) .tl-item.is-past .tl-card {
+  :is(.sangeet-page, .wedding-page, .atl-page) .live-info-row { margin-inline: auto; }
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item { grid-template-columns: 64px 22px minmax(0, 1fr); }
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-card,
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-past .tl-card {
     margin: 2px 0;
     padding: 7px 8px;
   }
-  :is(.sangeet-page, .wedding-page) .tl-item.is-open .tl-card,
-  :is(.sangeet-page, .wedding-page) .tl-item.is-live .tl-card { padding: 8px 10px 12px; }
-  :is(.sangeet-page, .wedding-page) .tl-time { padding-top: 8px; }
-  :is(.sangeet-page, .wedding-page) .tl-dot,
-  :is(.sangeet-page, .wedding-page) .tl-item.is-past .tl-dot { margin-top: 13px; }
-  :is(.sangeet-page, .wedding-page) .tl-item.is-live .tl-dot { margin-top: 11px; }
-  :is(.sangeet-page, .wedding-page) .tl-item:first-child .tl-rail::before { top: 18px; }
-  :is(.sangeet-page, .wedding-page) .tl-item:last-child .tl-rail::before { bottom: calc(100% - 18px); }
-  :is(.sangeet-page, .wedding-page) .tl-card-head {
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-open .tl-card,
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-live .tl-card { padding: 8px 10px 12px; }
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-time { padding-top: 8px; }
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-dot,
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-past .tl-dot { margin-top: 13px; }
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-live .tl-dot { margin-top: 11px; }
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item:first-child .tl-rail::before { top: 18px; }
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item:last-child .tl-rail::before { bottom: calc(100% - 18px); }
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-card-head {
     flex-direction: column;
     align-items: flex-start;
     gap: 3px;
   }
-  :is(.sangeet-page, .wedding-page) .tl-card-head > div { min-width: 0; max-width: 100%; }
-  :is(.sangeet-page, .wedding-page) .tl-title,
-  :is(.sangeet-page, .wedding-page) .tl-title.tl-title--medium,
-  :is(.sangeet-page, .wedding-page) .tl-title.tl-title--long,
-  :is(.sangeet-page, .wedding-page) .tl-title.tl-title--xlong,
-  :is(.sangeet-page, .wedding-page) .tl-item.is-open .tl-title,
-  :is(.sangeet-page, .wedding-page) .tl-item.is-open .tl-title.tl-title--medium,
-  :is(.sangeet-page, .wedding-page) .tl-item.is-open .tl-title.tl-title--long,
-  :is(.sangeet-page, .wedding-page) .tl-item.is-open .tl-title.tl-title--xlong,
-  :is(.sangeet-page, .wedding-page) .tl-item.is-live .tl-title {
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-card-head > div { min-width: 0; max-width: 100%; }
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-title,
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-title.tl-title--medium,
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-title.tl-title--long,
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-title.tl-title--xlong,
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-open .tl-title,
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-open .tl-title.tl-title--medium,
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-open .tl-title.tl-title--long,
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-open .tl-title.tl-title--xlong,
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-item.is-live .tl-title {
     font-size: clamp(14px, 4vw, 16px);
     line-height: 1.15;
     letter-spacing: -0.01em;
     white-space: nowrap;
   }
-  :is(.sangeet-page, .wedding-page) .tl-chip {
+  :is(.sangeet-page, .wedding-page, .atl-page) .tl-chip {
     margin-top: 0;
     font-size: 9px;
     letter-spacing: 0.08em;

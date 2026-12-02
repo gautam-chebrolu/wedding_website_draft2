@@ -1,0 +1,238 @@
+{
+  "breakfast": [
+    {
+      "category": "Main Dishes",
+      "items": [
+        {
+          "name": "Idli",
+          "description": "Steamed rice and lentil cakes",
+          "dietary": ["VG"]
+        },
+        {
+          "name": "Medu Vada",
+          "description": "Crispy, savory lentil doughnuts",
+          "dietary": ["VG"]
+        },
+        {
+          "name": "Upma",
+          "description": "Savory semolina with vegetables and spices",
+          "dietary": ["Contains Dairy", "Contains Nuts"]
+        }
+      ]
+    },
+    {
+      "category": "Accompaniments",
+      "items": [
+        {
+          "name": "Coconut Chutney",
+          "description": "Ground coconut with green chilies and spices",
+          "dietary": ["May Contain Nuts"]
+        },
+        {
+          "name": "Allam Chutney",
+          "description": "Sweet and tangy ginger chutney",
+          "dietary": ["VG"]
+        },
+        {
+          "name": "Sambar",
+          "description": "South Indian lentil and vegetable stew",
+          "dietary": ["May Contain Dairy"]
+        }
+      ]
+    },
+    {
+      "category": "Beverages",
+      "items": [
+        {
+          "name": "Tea",
+          "description": "Indian tea",
+          "dietary": ["Contains Dairy"]
+        },
+        {
+          "name": "Coffee",
+          "description": "Indian coffee",
+          "dietary": ["Contains Dairy"]
+        }
+      ]
+    }
+  ],
+  "lunch": [
+    {
+      "category": "Rice",
+      "items": [
+        {
+          "name": "White Rice",
+          "description": "Steamed white rice",
+          "dietary": ["VG"]
+        },
+        {
+          "name": "Daddojanam",
+          "description": "Yogurt rice with pomegranate seeds",
+          "dietary": ["Contains Dairy"]
+        },
+        {
+          "name": "Pulihora",
+          "description": "Tangy tamarind rice with tempered spices",
+          "dietary": ["VG", "Contains Nuts"]
+        },
+        {
+          "name": "Vegetable Pulao",
+          "description": "Fragrant rice with vegetables and spices",
+          "dietary": ["May Contain Dairy", "May Contain Nuts"]
+        }
+      ]
+    },
+    {
+      "category": "Dal & Soups",
+      "items": [
+        {
+          "name": "Mamidikaya Pappu",
+          "description": "Lentils cooked with tangy green mango",
+          "dietary": ["May Contain Dairy"]
+        },
+        {
+          "name": "Sambar",
+          "description": "South Indian lentil and vegetable stew",
+          "dietary": ["May Contain Dairy"]
+        },
+        {
+          "name": "Rasam",
+          "description": "Light, tangy and spiced South Indian broth",
+          "dietary": ["May Contain Dairy"]
+        }
+      ]
+    },
+    {
+      "category": "Curries",
+      "items": [
+        {
+          "name": "Shahi Paneer",
+          "description": "Indian cottage cheese in a rich, creamy sauce",
+          "dietary": ["Contains Dairy", "Contains Nuts"]
+        },
+        {
+          "name": "Gutti Vankaya Kura",
+          "description": "Stuffed baby eggplant with a spiced filling",
+          "dietary": ["May Contain Nuts"]
+        },
+        {
+          "name": "Dondakaya Podi Kura",
+          "description": "Sautéed ivy gourd with a dry spice blend",
+          "dietary": ["May Contain Nuts"]
+        }
+      ]
+    },
+    {
+      "category": "Breads",
+      "items": [
+        {
+          "name": "Chapati",
+          "description": "Whole wheat flatbread",
+          "dietary": ["May Contain Dairy"]
+        },
+        {
+          "name": "Poori",
+          "description": "Deep-fried, puffed wheat bread",
+          "dietary": ["VG"]
+        }
+      ]
+    },
+    {
+      "category": "Traditional Specialties",
+      "items": [
+        {
+          "name": "Medu Vada",
+          "description": "Crispy, savory lentil doughnuts",
+          "dietary": ["VG"]
+        },
+        {
+          "name": "Poornam Boorelu",
+          "description": "Fried dumplings with sweet lentils and jaggery",
+          "dietary": ["May Contain Dairy"]
+        }
+      ]
+    },
+    {
+      "category": "Sweets",
+      "items": [
+        {
+          "name": "Mysore Pak",
+          "description": "Chickpea flour, sugar and ghee fudge",
+          "dietary": ["Contains Dairy"]
+        },
+        {
+          "name": "Madatha Kaja",
+          "description": "Layered pastry soaked in sugar syrup",
+          "dietary": ["May Contain Dairy"]
+        }
+      ]
+    },
+    {
+      "category": "Accompaniments",
+      "items": [
+        {
+          "name": "Coconut Chutney",
+          "description": "Ground coconut with green chilies and spices",
+          "dietary": ["May Contain Nuts"]
+        },
+        {
+          "name": "Allam Chutney",
+          "description": "Sweet and tangy ginger chutney",
+          "dietary": ["VG"]
+        },
+        {
+          "name": "Roti Pachadi",
+          "description": "Traditional Andhra stone-ground chutney",
+          "dietary": ["May Contain Nuts"]
+        },
+        {
+          "name": "Appadam",
+          "description": "Crispy lentil wafers",
+          "dietary": ["VG"]
+        },
+        {
+          "name": "Ghee",
+          "description": "Clarified butter",
+          "dietary": ["Contains Dairy"]
+        }
+      ]
+    },
+    {
+      "category": "Beverages",
+      "items": [
+        {
+          "name": "Mango Lassi",
+          "description": "Sweet mango and yogurt smoothie",
+          "dietary": ["Contains Dairy"]
+        },
+        {
+          "name": "Tea",
+          "description": "Indian tea",
+          "dietary": ["Contains Dairy"]
+        },
+        {
+          "name": "Coffee",
+          "description": "Indian coffee",
+          "dietary": ["Contains Dairy"]
+        }
+      ]
+    }
+  ],
+  "prasadam": [
+    {
+      "name": "Tirupati Laddu",
+      "description": "Traditional chickpea flour and ghee sweet",
+      "dietary": ["Contains Dairy", "Contains Nuts"]
+    },
+    {
+      "name": "Tirupati Vada (Appam)",
+      "description": "Traditional fried temple offering",
+      "dietary": ["Check Ingredients"]
+    },
+    {
+      "name": "Rava Kesari",
+      "description": "Sweet semolina pudding with ghee and sugar",
+      "dietary": ["Contains Dairy", "Contains Nuts"]
+    }
+  ]
+}

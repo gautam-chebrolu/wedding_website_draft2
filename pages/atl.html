@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Balaji Kalyanam — Priya &amp; Gautam</title>
+  <meta name="description" content="Join Priya and Gautam for Balaji Kalyanam on December 5 at the Hindu Temple of Atlanta. Live schedule, directions, breakfast, lunch and prasadam menus." />
+  <meta name="theme-color" content="#0d0c0b" />
+  <link rel="icon" href="/media/wedding_logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/live.css" />
+  <link rel="stylesheet" href="/assets/css/atl.css" />
+</head>
+<body class="live-page atl-page">
+  <nav class="site-nav scrolled" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Home"><img src="/media/wedding_logo.svg" alt="Priya &amp; Gautam" /></a>
+    <ul>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#venue">Directions</a></li>
+      <li><a href="#item-lunch">Lunch</a></li>
+      <li><a href="#prasadam">Prasadam</a></li>
+      <li><a href="#rsvp">Your RSVP</a></li>
+    </ul>
+  </nav>
+  <div class="page-wrapper">
+    <div class="page-header" aria-hidden="true"></div>
+    <header class="page-hero">
+      <p class="live-eyebrow">Saturday · December 5, 2026</p>
+      <h1>Balaji Kalyanam</h1>
+      <p class="page-subtitle">Priya &amp; Gautam · Hindu Temple of Atlanta</p>
+    </header>
+    <main class="live-content">
+      <div class="live-info live-info--simple" id="venue">
+        <a class="live-info-row" href="https://www.google.com/maps/search/?api=1&amp;query=Hindu+Temple+of+Atlanta+5851+GA-85+Riverdale+GA+30274" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>Venue · Directions</span><b>Hindu Temple of Atlanta</b>
+          <small>5851 GA-85, Riverdale, GA 30274</small><em class="live-map-label">Open Google Maps ↗</em>
+        </a>
+      </div>
+      <div id="live-banners" class="live-banners" hidden></div>
+      <section class="live-section" id="schedule" aria-labelledby="schedule-title">
+        <div class="live-section-head"><h2 id="schedule-title">The Day’s Schedule</h2><p>All times Eastern · Tap an event for details</p></div>
+        <div id="live-timeline"></div>
+        <noscript><p>Breakfast at 8:30 AM in the Banquet Hall; Suprabatham at 9:00 AM; Procession at 9:45 AM; arrive in the auditorium at 10:15 AM; Sankalpam at 10:30 AM; Kanyadanam at 11:00 AM; Maangalya Pooja at 11:30 AM; Mangla Aarati at noon; Aashirvadam at 12:30 PM. Lunch in the Banquet Hall at 12:45 PM. Enable JavaScript for the live schedule and menus.</p></noscript>
+      </section>
+      <section class="live-section" aria-label="Prasadam">
+        <details class="atl-meal" id="prasadam">
+          <summary><span class="atl-meal-time">Temple offering</span><span><span class="atl-meal-title">Prasadam</span><span class="atl-meal-subtitle">Traditional sweets &amp; offerings</span></span><span class="atl-meal-toggle" aria-hidden="true">+</span></summary>
+          <div class="atl-meal-content" data-menu="prasadam"><p>Loading prasadam menu…</p></div>
+        </details>
+        <p class="atl-menu-legend">VG · Vegan</p>
+        <p class="atl-menu-note">All dishes are vegetarian. Dietary information is based on anticipated ingredients and is subject to confirmation. Please consult the catering staff if you have a food allergy or specific dietary restriction.</p>
+      </section>
+      <section class="live-section atl-rsvp" id="rsvp" aria-labelledby="rsvp-title">
+        <div class="live-section-head"><h2 id="rsvp-title">Your RSVP</h2><p>Find your party to update your response and attendee details.</p></div>
+        <form id="atl-lookup" class="atl-lookup">
+          <label for="atl-lookup-query">Name, party name, email, or phone number</label>
+          <div class="atl-search-row"><input id="atl-lookup-query" type="search" required minlength="3" maxlength="254" autocomplete="off" placeholder="Enter your name, email, or phone" /><button type="submit">Find my RSVP</button></div>
+        </form>
+        <p id="atl-lookup-message" class="atl-form-message" role="status"></p>
+        <div id="atl-lookup-results" class="atl-lookup-results" aria-label="Matching parties"></div>
+        <div id="atl-rsvp-editor" class="atl-rsvp-editor" hidden>
+          <h3 id="atl-party-name"></h3>
+          <fieldset class="atl-response"><legend>Will your party be joining us?</legend>
+            <div class="atl-response-options">
+              <label class="atl-response-option"><input type="radio" name="atl-response" value="accepted" /><span class="atl-response-card"><b>Accepted</b><small>We’re coming</small></span></label>
+              <label class="atl-response-option"><input type="radio" name="atl-response" value="declined" /><span class="atl-response-card"><b>Declined</b><small>Unable to attend</small></span></label>
+            </div>
+          </fieldset>
+          <div class="atl-save-row"><p id="atl-save-status" class="atl-form-message" role="status" aria-live="polite"></p><button type="button" id="atl-save-retry" hidden>Retry</button><button type="button" id="atl-reload-party" hidden>Reload party (discard unsaved edits)</button></div>
+          <p class="atl-editor-help">Add a name for each person in your party. Email and phone are optional. Changes save automatically when you leave a field or pause for two seconds.</p>
+          <div id="atl-attendees"></div>
+          <button type="button" id="atl-add-attendee" class="atl-add-attendee">+ Add an attendee</button>
+        </div>
+        <noscript><p>Please enable JavaScript to look up and edit your RSVP.</p></noscript>
+      </section>
+    </main>
+    <div class="contact-strip">Need to reach us? Call / text <a href="tel:+19197575166">919-757-5166</a> or <a href="tel:+17066629655">706-662-9655</a>.</div>
+    <footer class="site-footer">Priya &amp; Gautam · 2026 · <a href="/privacy">Privacy Policy</a></footer>
+  </div>
+  <button type="button" id="jump-now" class="jump-now" aria-label="Jump to what's happening now"><i aria-hidden="true"></i>Jump to now</button>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="/assets/js/firestore_data.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script src="/media/ceremony_data.js"></script>
+  <script src="/media/live_schedule_data.js"></script>
+  <script src="/assets/js/live.js"></script>
+  <script src="/assets/js/atl.js"></script>
+  <script src="/assets/js/atl-rsvp.js"></script>
+</body>
+</html>

@@ -27,6 +27,102 @@
     ? require("./ceremony_data.js") : root.CEREMONY_PROGRAM;
 
   var LIVE_SCHEDULE = {
+    atl: {
+      "key": "atl",
+      "name": "Balaji Kalyanam",
+      "date": "Saturday, December 5, 2026",
+      "venue": "Hindu Temple of Atlanta",
+      "address": "5851 GA-85, Riverdale, GA 30274",
+      "mapLink": "https://www.google.com/maps/search/?api=1&query=Hindu+Temple+of+Atlanta+5851+GA-85+Riverdale+GA+30274",
+      "blocks": [
+        {
+          "id": "atl",
+          "label": "Balaji Kalyanam",
+          "items": [
+            {
+              "id": "breakfast",
+              "start": "2026-12-05T08:30:00-05:00",
+              "title": "Breakfast",
+              "details": [
+                "Banquet Hall · Open this card for the full breakfast menu."
+              ],
+              "menu": "breakfast"
+            },
+            {
+              "id": "suprabatham",
+              "start": "2026-12-05T09:00:00-05:00",
+              "title": "Suprabatham",
+              "details": [
+                "Morning prayers."
+              ]
+            },
+            {
+              "id": "procession",
+              "start": "2026-12-05T09:45:00-05:00",
+              "title": "Procession",
+              "details": [
+                "Please gather and get ready for the procession."
+              ]
+            },
+            {
+              "id": "auditorium",
+              "start": "2026-12-05T10:15:00-05:00",
+              "title": "Arrive in the Auditorium",
+              "details": [
+                "Please make your way to the auditorium."
+              ]
+            },
+            {
+              "id": "sankalpam",
+              "start": "2026-12-05T10:30:00-05:00",
+              "title": "Sankalpam",
+              "details": [
+                "The ceremonial expression of intention."
+              ]
+            },
+            {
+              "id": "kanyadanam",
+              "start": "2026-12-05T11:00:00-05:00",
+              "title": "Kanyadanam",
+              "details": [
+                "The ceremonial giving of the bride."
+              ]
+            },
+            {
+              "id": "maangalya-pooja",
+              "start": "2026-12-05T11:30:00-05:00",
+              "title": "Maangalya Pooja",
+              "details": [
+                "Prayers and blessings for the sacred marriage thread."
+              ]
+            },
+            {
+              "id": "mangla-aarati",
+              "start": "2026-12-05T12:00:00-05:00",
+              "title": "Mangla Aarati",
+              "details": [
+                "The offering of light."
+              ]
+            },
+            {
+              "id": "aashirvadam",
+              "start": "2026-12-05T12:30:00-05:00",
+              "title": "Aashirvadam",
+              "details": [
+                "Receive blessings, with lunch in the Banquet Hall to follow."
+              ]
+            },
+            {
+              "id": "lunch",
+              "start": "2026-12-05T12:45:00-05:00",
+              "title": "Lunch",
+              "details": ["Banquet Hall · Open this card for the full lunch menu."],
+              "menu": "lunch"
+            }
+          ]
+        }
+      ]
+    },
     // ─────────────────────────────────────────────────────────
     sangeet: {
       key: "sangeet",

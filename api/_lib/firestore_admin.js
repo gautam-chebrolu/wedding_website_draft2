@@ -65,6 +65,8 @@ function toValue(v) {
   if (v === null || v === undefined) return { nullValue: null };
   if (typeof v === 'boolean') return { booleanValue: v };
   if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+  if (Array.isArray(v)) return { arrayValue: { values: v.map(toValue) } };
+  if (typeof v === 'object') return { mapValue: { fields: Object.fromEntries(Object.entries(v).map(([k, val]) => [k, toValue(val)])) } };
   return { stringValue: String(v) };
 }
 
@@ -84,4 +86,4 @@ async function mergeDoc(collection, docId, fields) {
   if (!res.ok) throw new Error(`Firestore write failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
 }
 
-module.exports = { mergeDoc };
+module.exports = { mergeDoc, getToken, loadServiceAccount, toValue, BASE };

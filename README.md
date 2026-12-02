@@ -62,6 +62,55 @@ No install or build is needed to serve the checked-in site. Layout and behavior
 live in `pages/games.html`, `assets/css/games.css`, and `assets/js/games.js`.
 Preview locally with `node scripts/dev-server.js` and open `/games`.
 
+## Balaji Kalyanam live page (`/atl.html` or `/atl`)
+
+The December 5 Atlanta page uses the shared live timeline, with times in Eastern
+Time. Edit `LIVE_SCHEDULE.atl` in `media/live_schedule_data.js` for ceremony times.
+Breakfast and lunch have expandable menus in their timeline cards, with lunch
+scheduled at 12:45 PM. Prasadam has a separate expandable section. Menu content and dietary labels live in `media/atl-menu.json`; rendering
+and page-specific styles live in `assets/js/atl.js` and `assets/css/atl.css`.
+
+Preview with `/atl?now=2026-12-05T10:45`. In `/live-admin`, select **Balaji
+Kalyanam** to publish announcements or delays through `live/atl`, using the same
+server credentials as the other event pages. The published schedule works without
+an override document. Atlanta guests can browse any menu while an event is live.
+
+### Atlanta RSVP editor
+
+The bottom of `/atl` looks up only `atl_rsvps` records by name/party, exact email,
+or normalized phone. The server issues a two-hour grant for the selected party;
+no guest collection is sent to the browser. `/api/atl-rsvp` uses the same
+`FIREBASE_SERVICE_ACCOUNT` secret as `/live-admin` on Vercel. The local preview
+server loads the gitignored `service-account-key.json` automatically.
+
+The single lookup field detects names, email addresses, and phone numbers. A
+single match opens automatically; multiple matches let the guest choose a party.
+Personalized email links can use `/atl.html?rsvp=VALUE` (any lookup value), or
+`?name=VALUE`, `?email=VALUE`, or `?phone=VALUE`. The page fills in the value and
+runs the lookup on load. For example:
+
+- `/atl.html?email=guest%40example.org`
+- `/atl.html?name=Example%20Family`
+- `/atl.html?phone=%2B17065550123`
+
+Use `encodeURIComponent(value)` or `URL.searchParams.set('rsvp', value)` when
+building email links so plus signs, spaces, and other characters are encoded.
+Opening a link only looks up the RSVP; it does not change the response.
+
+Each Atlanta party stores `RSVP` (`accepted` or `declined`), `attendees` (stable ID,
+name, email, phone), `guests` (number of slots), and the derived contact/name arrays.
+Blank slots count toward the party size; removing the last attendee declines the
+party. Changing RSVP retains attendee details. Text saves on blur or a two-second
+pause; responses, additions and removals save immediately. Writes use Firestore
+update-time preconditions so another session's edits cannot be silently lost.
+The editor never writes to the `guests` collection. The tracking dashboard reads
+Atlanta responses and party sizes from `atl_rsvps` and suppresses linked roster
+copies only for the Atlanta event.
+
+`node scripts/firebase/initialize_atl_editor.js` previews missing default fields.
+To initialize them, use `--apply --backup /absolute/path/outside-the-site.json`.
+It preserves existing RSVP responses and attendee arrays on reruns.
+
 ## Managing the Guest List
 
 Guests can be managed through the password-protected **Guest List Manager** at
@@ -277,7 +326,7 @@ Answers guest questions at the bottom of `/sangeet` and `/wedding`.
 | `MESSAGING_ASSISTANT_URL` | shared assistant endpoint |
 | `WEB_CHAT_SERVICE_TOKEN` | authenticates the website to the messaging backend |
 | `LIVE_ADMIN_PASSWORD` | `/live-admin` |
-| `FIREBASE_SERVICE_ACCOUNT` | `/live-admin` on Vercel (paste the whole service-account JSON) |
+| `FIREBASE_SERVICE_ACCOUNT` | `/live-admin` and `/api/atl-rsvp` on Vercel (paste the whole service-account JSON) |
 
 Store `FIREBASE_SERVICE_ACCOUNT` as a Vercel **Secret** for both Production and
 Preview environments, then redeploy. The deployed API reads this credential only

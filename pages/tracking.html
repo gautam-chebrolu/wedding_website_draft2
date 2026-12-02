@@ -1241,6 +1241,7 @@
         const d = doc.data();
         // Build a flat object compatible with the existing aggregation logic
         const flat = {
+          '_docId': doc.id,
           'display name': (d.firstName || '') + ' ' + (d.lastName || ''),
           'party': d.party || '',
           // High-level grouping comes from the Sheet's "GroupLookup" tab
@@ -1283,9 +1284,19 @@
         const atlSnap = await _db.collection('atl_rsvps').get();
         atlSnap.forEach(doc => {
           const d = doc.data();
+          // Atlanta party records own the response and editable headcount.
+          // Suppress linked roster copies for this event only.
+          const linkedIds = new Set(d.sourceGuestIds || []);
+          guests.forEach(g => {
+            if (linkedIds.has(g._docId)) g['Atlanta Reception Invite'] = '0';
+          });
+          const guestCount = typeof d.guests === 'number' ? d.guests : 1;
+          if (guestCount <= 0) return;
           atlRsvps.push({
             name: d.name || '',
-            guests: d.guests || 1,
+            guests: guestCount,
+            status: d.RSVP === 'declined' ? 'declined' : 'accepted',
+            group: (d.groups || [])[0] || 'Chebrolu Friends',
             phone: d.phone || '',
             email: d.email || '',
             timestamp: d.timestamp || '',
@@ -1386,8 +1397,7 @@
       for (const g of guests) {
         seen.add(getField(g, 'group') || 'Uncategorized');
       }
-      // Ensure "Chebrolu Friends" exists for ATL RSVPs
-      if (atlRsvps.length > 0) seen.add('Chebrolu Friends');
+      atlRsvps.forEach(a => seen.add(a.group || 'Chebrolu Friends'));
 
       const GROUP_ORDER = [
         'Gupta Family', 'Gupta Friends',
@@ -1483,8 +1493,6 @@
         return activeGroups.has(grp);
       });
 
-      // Should ATL RSVPs be included? They belong to "Chebrolu Friends"
-      const includeAtl = activeGroups.has('Chebrolu Friends');
 
       // ── RSVP tab ──
       let rsvpHtml = '';
@@ -1492,34 +1500,38 @@
         const agg = aggregateEvent(filtered, event);
 
         // For Balaji Kalyanam, merge in ATL RSVPs
-        if (event.name === 'Balaji Kalyanam' && includeAtl && atlRsvps.length > 0) {
-          let atlTotalGuests = 0;
-          for (const atl of atlRsvps) {
+        if (event.name === 'Balaji Kalyanam' && atlRsvps.length > 0) {
+          let acceptedExtra = 0, declinedExtra = 0;
+          for (const atl of atlRsvps.filter(a => activeGroups.has(a.group))) {
             const guestCount = atl.guests || 1;
-            atlTotalGuests += guestCount;
+            const status = atl.status || 'accepted';
+            if (status === 'declined') declinedExtra += guestCount - 1;
+            else acceptedExtra += guestCount - 1;
             const displayName = guestCount > 1
               ? `${atl.name} (${guestCount})`
               : atl.name;
             const item = {
               name: displayName,
-              status: 'accepted',
+              status,
               idx: 9000 + atlRsvps.indexOf(atl), // high index to sort at end in party order
-              group: 'Chebrolu Friends',
+              group: atl.group,
               // One ATL RSVP document can represent several people.
               attendeeCount: guestCount
             };
             agg.invited.push(item);
-            agg.accepted.push(item);
+            agg[status].push(item);
           }
           // Store the extra guest count so totals reflect actual people, not just rows
-          agg._atlExtraGuests = atlTotalGuests - atlRsvps.length;
+          agg._atlExtraGuests = acceptedExtra + declinedExtra;
+          agg._atlAcceptedExtra = acceptedExtra;
+          agg._atlDeclinedExtra = declinedExtra;
         }
 
         const atlExtra = agg._atlExtraGuests || 0;
         const totals = {
           invited:  agg.invited.length  + atlExtra,
-          accepted: agg.accepted.length + atlExtra,
-          declined: agg.declined.length,
+          accepted: agg.accepted.length + (agg._atlAcceptedExtra || 0),
+          declined: agg.declined.length + (agg._atlDeclinedExtra || 0),
           awaiting: agg.awaiting.length,
         };
         rsvpHtml += buildCard(event.name, null, totals, agg, event.name.replace(/\s/g, '-'));

@@ -1,0 +1,88 @@
+/* Atlanta event details, using the shared live-page palette and typography. */
+.atl-page .page-hero h1 { font-size: clamp(36px, 8vw, 68px); }
+.atl-page #venue { scroll-margin-top: 100px; }
+.atl-page #schedule { margin-top: 36px; }
+.atl-page #item-lunch { scroll-margin-top: 100px; }
+.atl-page .tl-body > [data-menu] { min-width: 0; }
+.atl-menu { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px; }
+.atl-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; }
+.atl-menu-category h4 { color: var(--gold); font-family: var(--sans); font-weight: 500; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 12px; }
+.atl-menu-category ul { list-style: none; padding: 0; }
+.atl-menu-dish + .atl-menu-dish { margin-top: 14px; }
+.atl-menu-dish h5 { color: var(--cream); font: 600 22px/1.15 var(--serif); margin: 0 0 4px; }
+.atl-menu-description { font: italic 16px/1.4 var(--serif); color: rgba(245,240,234,.75); margin: 0; }
+.atl-menu-dietary { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 5px; }
+.atl-menu-dietary span { color: var(--gold-hi); font: 400 9px/1.6 var(--sans); }
+.atl-menu-dietary .atl-vegan { color: #b9cbb0; }
+.atl-menu-legend { color: var(--cream-60); font: 400 10px/1.6 var(--sans); margin-bottom: 14px; }
+.atl-menu-note, .atl-menu-status { color: rgba(245,240,234,.7); font: 400 11px/1.8 var(--sans); }
+.atl-menu-note { border-top: 1px solid var(--line); padding-top: 16px; }
+.atl-meal { margin-bottom: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--glass); scroll-margin-top: 100px; }
+.atl-meal summary { list-style: none; display: grid; grid-template-columns: 100px 1fr 20px; align-items: center; gap: 18px; padding: 20px; cursor: pointer; }
+.atl-meal summary::-webkit-details-marker { display: none; }
+.atl-meal summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 18px; }
+.atl-meal-time { color: var(--gold); font: 400 10px/1.5 var(--sans); }
+.atl-meal-title { display: block; color: var(--cream); font: 400 29px/1.1 var(--serif); }
+.atl-meal-subtitle { display: block; color: var(--cream-60); font: 400 10px/1.7 var(--sans); margin-top: 5px; }
+.atl-meal-toggle { color: var(--gold); font-size: 24px; transition: transform .2s; }
+.atl-meal[open] .atl-meal-toggle { transform: rotate(45deg); }
+.atl-meal-content { padding: 0 24px 24px; }
+@media (max-width: 560px) {
+  .atl-meal summary { grid-template-columns: 65px 1fr 16px; gap: 10px; padding: 18px 14px; }
+  .atl-meal-content { padding: 0 16px 20px; }
+  .atl-menu-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+
+/* Center the venue itself, including its multi-line address and map link. */
+.atl-page #venue .live-info-row { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: 420px; gap: 6px; }
+.atl-page #venue svg { width: 22px; height: 22px; margin: 0 auto 4px; }
+.atl-rsvp { scroll-margin-top: 100px; }
+.atl-rsvp input, .atl-rsvp select, .atl-rsvp button { font-family: var(--sans); font-size: 12px; }
+.atl-rsvp button { cursor: pointer; border: 1px solid rgba(201,169,110,.45); border-radius: 10px; background: var(--glass-2); color: var(--gold-hi); padding: 12px 16px; line-height: 1.5; }
+.atl-rsvp button:hover { background: rgba(201,169,110,.14); }
+.atl-rsvp button:disabled { opacity: .5; cursor: wait; }
+.atl-rsvp :is(input,select,button):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.atl-lookup, .atl-rsvp-editor { border: 1px solid var(--line); border-radius: 18px; background: var(--glass); padding: 24px; }
+.atl-lookup { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.atl-lookup > label, .atl-attendee-fields label { color: var(--cream-60); font: 400 11px/1.6 var(--sans); }
+.atl-rsvp input:not([type="radio"]), .atl-rsvp select { display: block; width: 100%; min-width: 0; border: 1px solid rgba(245,240,234,.2); border-radius: 8px; padding: 12px; background: var(--ink-2); color: var(--cream); }
+.atl-rsvp select { max-width: 260px; margin-bottom: 10px; }
+.atl-rsvp input::placeholder { color: var(--cream-60); }
+.atl-search-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+.atl-form-message { color: var(--gold-hi); font: 400 12px/1.7 var(--sans); margin: 12px 0; }
+.atl-form-message.is-error { color: #ffb5ab; }
+.atl-lookup-results { display: grid; gap: 8px; margin-bottom: 20px; }
+.atl-lookup-results button { text-align: left; }
+.atl-rsvp-editor { scroll-margin-top: 100px; }
+.atl-rsvp-editor[hidden] { display: none; }
+.atl-rsvp-editor h3 { color: var(--cream); font: 400 32px/1.2 var(--serif); margin-bottom: 20px; }
+.atl-response { border: 0; padding: 0; margin: 0; }
+.atl-response legend { color: var(--gold); font: 400 12px/1.7 var(--sans); margin-bottom: 10px; }
+.atl-response-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.atl-response-option { position: relative; cursor: pointer; }
+.atl-response-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.atl-response-card { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 100px; padding: 22px; border: 2px solid rgba(245,240,234,.2); border-radius: 12px; background: var(--glass); color: var(--cream-60); transition: border-color .2s, color .2s; }
+.atl-response-card b { font: 600 27px/1.2 var(--serif); }
+.atl-response-card small { font: 400 11px/1.6 var(--sans); }
+.atl-response-option input:checked + .atl-response-card { color: var(--cream); }
+.atl-response-option input[value="accepted"]:checked + .atl-response-card { border-color: #87b898; }
+.atl-response-option input[value="declined"]:checked + .atl-response-card { border-color: #e99a91; }
+.atl-response-option input:focus-visible + .atl-response-card { outline: 2px solid var(--cream); outline-offset: 4px; }
+.atl-editor-help { color: var(--cream-60); font: 400 11px/1.8 var(--sans); margin: 12px 0 20px; }
+.atl-attendee { border: 1px solid var(--line); border-radius: 12px; margin: 0 0 18px; padding: 16px; min-width: 0; }
+.atl-attendee legend { color: var(--gold); font: 500 11px/1.6 var(--sans); padding: 0 6px; }
+.atl-attendee-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 12px; align-items: end; }
+.atl-attendee-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.atl-attendee-fields input { margin-top: 6px; }
+.atl-rsvp .atl-remove-attendee { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-color: rgba(245,240,234,.2); background: transparent; color: var(--cream-60); }
+.atl-remove-attendee svg { width: 20px; height: 20px; pointer-events: none; }
+.atl-rsvp .atl-remove-attendee:hover { color: #e99a91; border-color: #e99a91; background: rgba(233,154,145,.08); }
+.atl-save-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+@media (max-width: 650px) {
+  .atl-lookup, .atl-rsvp-editor { padding: 18px 14px; }
+  .atl-attendee-fields, .atl-search-row { grid-template-columns: 1fr; }
+  .atl-search-row button { width: 100%; }
+  .atl-response-card { padding: 18px 14px; }
+  .atl-attendee-row { gap: 8px; }
+  .atl-rsvp .atl-remove-attendee { align-self: start; margin-top: 24px; }
+}

@@ -83,7 +83,7 @@ http.createServer((req, res) => {
   // Match Vercel's cleanUrls behavior for old .html links.
   if (rel.endsWith('.html')) {
     const clean = rel === 'index.html' ? '/' : '/' + rel.slice(0, -5);
-    res.writeHead(308, { Location: clean });
+    res.writeHead(308, { Location: clean + url.search });
     return res.end();
   }
 

@@ -5,6 +5,7 @@
         { "source": "/hotels", "destination": "/travel", "permanent": true }
     ],
     "rewrites": [
+        { "source": "/atl", "destination": "/pages/atl" },
         { "source": "/food", "destination": "/pages/food" },
         { "source": "/food-sangeet", "destination": "/pages/food-sangeet" },
         { "source": "/food-haldi", "destination": "/pages/food-haldi" },
@@ -28,6 +29,9 @@
     "functions": {
         "api/chat.js": {
             "maxDuration": 30
+        },
+        "api/atl-rsvp.js": {
+            "maxDuration": 10
         },
         "api/live-admin.js": {
             "maxDuration": 10

@@ -300,16 +300,20 @@
           '<div class="tl-body">' +
             (x.shift ? '<p class="tl-delay">Running about ' + (x.shift / MIN) + ' min behind</p>' : '') +
             (details ? '<ul class="tl-details">' + details + '</ul>' : '') + acts +
+            (opts.renderItemExtra ? opts.renderItemExtra(it) : '') +
           '</div>' +
           (x.openEnded ? '' : '<div class="tl-progress" aria-hidden="true"><span></span></div>') +
         '</article></li>';
     }
 
     var manualOpenId = null;
+    var closedLiveId = null;
 
     function syncOpenCards(liveItem) {
       tlEl.querySelectorAll('.tl-item').forEach(function (li) {
-        var open = expandable
+        var open = expandable && opts.browseWhileLive
+          ? (li.dataset.id === manualOpenId || (!!liveItem && li.dataset.id === liveItem.id && closedLiveId !== liveItem.id))
+          : expandable
           ? (!!liveItem ? li.dataset.id === liveItem.id : li.dataset.id === manualOpenId)
           : (li.classList.contains('is-past') && li.classList.contains('is-open'));
         li.classList.toggle('is-open', open);
@@ -322,8 +326,18 @@
     tlEl.addEventListener('click', function (e) {
       var card = e.target.closest('.tl-card');
       if (!card) return;
+      if (opts.browseWhileLive && e.target.closest('a, button, summary')) return;
       var li = card.parentElement;
       if (expandable) {
+        if (opts.browseWhileLive) {
+          if (li.dataset.id === currentLiveId) {
+            closedLiveId = li.classList.contains('is-open') ? currentLiveId : null;
+          } else {
+            manualOpenId = li.classList.contains('is-open') ? null : li.dataset.id;
+          }
+          syncOpenCards(model.flat.find(function (x) { return x.id === currentLiveId; }));
+          return;
+        }
         if (currentLiveId) return;
         manualOpenId = li.classList.contains('is-open') ? null : li.dataset.id;
         syncOpenCards(null);
